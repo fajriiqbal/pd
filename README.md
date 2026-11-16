@@ -20,7 +20,7 @@ Struktur proyek sudah disiapkan agar mudah dikembangkan ke modul berikutnya sepe
 - Tampilan dasar menggunakan Tailwind CSS melalui CDN agar setup awal lebih ringan
 - Django admin yang sudah dikustom ringan untuk memudahkan input data awal
 
-## Struktur Aplikasi
+## Struktur Aplikasi 
 
 ```text
 madrasah_management/
