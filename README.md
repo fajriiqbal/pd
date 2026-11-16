@@ -24,7 +24,7 @@ Struktur proyek sudah disiapkan agar mudah dikembangkan ke modul berikutnya sepe
 
 ```text
 madrasah_management/
-├── manage.py
+├── manage.py 
 ├── requirements.txt
 ├── madrasah_management/
 │   ├── settings.py
