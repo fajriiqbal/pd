@@ -59,7 +59,7 @@ python -m venv .venv
 
 ```powershell
 pip install -r requirements.txt
-```
+``` 
 
 4. Migrasi database
 
