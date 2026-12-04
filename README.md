@@ -126,3 +126,22 @@ gunicorn madrasah_management.wsgi:application
 Catatan:
 - File `.env.example` sudah disiapkan sebagai referensi.
 - `Procfile` juga sudah tersedia untuk hosting yang membacanya otomatis.
+
+## API Data Siswa dan Guru
+
+API baca-saja tersedia untuk diakses aplikasi lain melalui backend:
+
+- `GET /api/students/` — daftar siswa aktif.
+- `GET /api/teachers/` — daftar guru aktif.
+
+Kirim API key pada header `Authorization: Bearer <DATA_API_KEY>`. Atur `DATA_API_KEY` sebagai environment variable di hosting, gunakan nilai acak yang kuat, dan akses API hanya melalui HTTPS. Jangan commit key atau menaruhnya di kode frontend/browser; backend aplikasi subdomain dapat meneruskan permintaan ke domain API dengan header tersebut. Jika key belum diatur, API mengembalikan `503` dan tidak mengirimkan data.
+
+Kedua endpoint mendukung parameter `q` untuk pencarian, `limit` (default `50`, maksimum `100`), `offset` (default `0`), dan `is_active=true|false|all` (default `true`). Respons berisi `count`, `limit`, `offset`, `next_offset`, dan `results`. Data sensitif seperti alamat, tanggal lahir, dan informasi keluarga siswa tidak disertakan.
+
+Contoh permintaan dari backend:
+
+```http
+GET https://domain-madrasah.example/api/students/?limit=50&offset=0
+Authorization: Bearer <DATA_API_KEY>
+```
+
