@@ -15,8 +15,8 @@ from .models import (
 
 @admin.register(StudentProfile)
 class StudentProfileAdmin(admin.ModelAdmin):
-    list_display = ("user", "nis", "current_class_display", "family_status", "entry_year", "is_active")
-    list_filter = ("study_group", "class_name", "entry_year", "is_active", "gender", "family_status")
+    list_display = ("user", "nis", "current_class_display", "is_boarding", "family_status", "entry_year", "is_active")
+    list_filter = ("study_group", "class_name", "entry_year", "is_active", "is_boarding", "gender", "family_status")
     search_fields = ("user__full_name", "user__username", "nis", "nisn", "guardian_name", "father_name", "mother_name")
     autocomplete_fields = ("user", "study_group")
 

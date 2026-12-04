@@ -46,6 +46,7 @@ class StudentProfile(models.Model):
     disability_notes = models.CharField(max_length=150, blank=True)
     kip_number = models.CharField(max_length=50, blank=True)
     class_name = models.CharField(max_length=100, help_text="Contoh: 9A, 10 IPA 1, atau XI Keagamaan")
+    is_boarding = models.BooleanField("Siswa mondok", default=False)
     study_group = models.ForeignKey(
         "academics.StudyGroup",
         on_delete=models.SET_NULL,

@@ -318,6 +318,58 @@ class StudentListAndBulkDeleteTests(TestCase):
         self.assertEqual(len(self.student_8a_without_nis.nis), len("MTs12345624") + 4)
         self.assertEqual(self.student_8a_without_nis.entry_year, 2024)
 
+    def test_manual_student_form_saves_and_displays_boarding_status(self):
+        response = self.client.post(
+            reverse("students:add"),
+            {
+                "full_name": "Siswa Mondok",
+                "username": "siswa-mondok",
+                "email": "",
+                "phone_number": "",
+                "password": "rahasia123",
+                "is_school_active": "on",
+                "nis": "",
+                "nisn": "",
+                "gender": StudentProfile.Gender.MALE,
+                "class_name": "7A",
+                "study_group": "",
+                "entry_year": "2025",
+                "is_active": "on",
+                "is_boarding": "on",
+            },
+        )
+
+        self.assertRedirects(response, reverse("students:list"))
+        student = StudentProfile.objects.get(user__username="siswa-mondok")
+        self.assertTrue(student.is_boarding)
+
+        list_response = self.client.get(reverse("students:list"))
+        self.assertContains(list_response, "Mondok")
+
+        response = self.client.post(
+            reverse("students:edit", args=[student.pk]),
+            {
+                "form_type": "profile",
+                "full_name": "Siswa Mondok",
+                "username": "siswa-mondok",
+                "email": "",
+                "phone_number": "",
+                "password": "",
+                "is_school_active": "on",
+                "nis": student.nis or "",
+                "nisn": "",
+                "gender": StudentProfile.Gender.MALE,
+                "class_name": "7A",
+                "study_group": "",
+                "entry_year": "2025",
+                "is_active": "on",
+            },
+        )
+
+        self.assertRedirects(response, reverse("students:edit", args=[student.pk]))
+        student.refresh_from_db()
+        self.assertFalse(student.is_boarding)
+
     def test_manual_entry_year_takes_priority_over_class_label(self):
         user = CustomUser.objects.create_user(
             username="siswa-classname",

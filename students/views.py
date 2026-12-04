@@ -1073,7 +1073,7 @@ def student_create(request):
             "page_description": "Lengkapi akun login dan profil siswa dalam satu form operator.",
             "submit_label": "Simpan siswa",
             "cancel_url": "students:list",
-            "checkbox_fields": ["is_school_active", "is_active"],
+            "checkbox_fields": ["is_school_active", "is_active", "is_boarding"],
         },
     )
 
@@ -1140,7 +1140,7 @@ def student_update(request, pk):
             "page_description": "Perbarui data siswa, data orang tua, dan alamat dalam tampilan tab yang lebih rapi.",
             "submit_label": "Simpan perubahan",
             "cancel_url": "students:list",
-            "checkbox_fields": ["is_school_active", "is_active"],
+            "checkbox_fields": ["is_school_active", "is_active", "is_boarding"],
             "active_tab": active_tab,
         },
     )

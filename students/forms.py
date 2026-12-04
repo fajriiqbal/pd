@@ -133,6 +133,7 @@ class StudentRecordForm(forms.ModelForm):
             "disability_notes",
             "kip_number",
             "class_name",
+            "is_boarding",
             "study_group",
             "entry_year",
             "is_active",
@@ -162,6 +163,7 @@ class StudentRecordForm(forms.ModelForm):
             "disability_notes": forms.TextInput(attrs={"class": BASE_INPUT_CLASS, "placeholder": "Contoh: Tidak ada"}),
             "kip_number": forms.TextInput(attrs={"class": BASE_INPUT_CLASS, "placeholder": "Nomor KIP/PIP bila ada"}),
             "class_name": forms.TextInput(attrs={"class": BASE_INPUT_CLASS, "placeholder": "Contoh: 7A atau XI Keagamaan"}),
+            "is_boarding": forms.CheckboxInput(attrs={"class": "mt-0.5 h-4 w-4 rounded border-slate-300 text-slate-900"}),
             "study_group": forms.Select(attrs={"class": BASE_INPUT_CLASS}),
             "entry_year": forms.NumberInput(attrs={"class": BASE_INPUT_CLASS, "min": 2000}),
             "is_active": forms.CheckboxInput(attrs={"class": "mt-0.5 h-4 w-4 rounded border-slate-300 text-slate-900"}),
@@ -176,6 +178,7 @@ class StudentRecordForm(forms.ModelForm):
         self.fields["family_status"].required = False
         self.fields["family_status"].choices = [("", "Pilih status keluarga")] + list(StudentProfile.FamilyStatus.choices)
         self.fields["family_status"].help_text = "Gunakan status ini untuk menandai kondisi keluarga siswa secara lebih rapi."
+        self.fields["is_boarding"].help_text = "Aktifkan jika siswa tinggal/mondok di pesantren."
         self.fields["father_birth_date"].required = False
         self.fields["mother_birth_date"].required = False
 
