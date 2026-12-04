@@ -318,7 +318,7 @@ class StudentListAndBulkDeleteTests(TestCase):
         self.assertEqual(len(self.student_8a_without_nis.nis), len("MTs12345624") + 4)
         self.assertEqual(self.student_8a_without_nis.entry_year, 2024)
 
-    def test_manual_student_form_saves_and_displays_boarding_status(self):
+    def test_manual_student_form_saves_and_displays_boarding_school_name(self):
         response = self.client.post(
             reverse("students:add"),
             {
@@ -335,16 +335,16 @@ class StudentListAndBulkDeleteTests(TestCase):
                 "study_group": "",
                 "entry_year": "2025",
                 "is_active": "on",
-                "is_boarding": "on",
+                "boarding_school_name": "Pondok Pesantren Al-Ikhlas",
             },
         )
 
         self.assertRedirects(response, reverse("students:list"))
         student = StudentProfile.objects.get(user__username="siswa-mondok")
-        self.assertTrue(student.is_boarding)
+        self.assertEqual(student.boarding_school_name, "Pondok Pesantren Al-Ikhlas")
 
         list_response = self.client.get(reverse("students:list"))
-        self.assertContains(list_response, "Mondok")
+        self.assertContains(list_response, "Pondok Pesantren Al-Ikhlas")
 
         response = self.client.post(
             reverse("students:edit", args=[student.pk]),
@@ -363,12 +363,13 @@ class StudentListAndBulkDeleteTests(TestCase):
                 "study_group": "",
                 "entry_year": "2025",
                 "is_active": "on",
+                "boarding_school_name": "",
             },
         )
 
         self.assertRedirects(response, reverse("students:edit", args=[student.pk]))
         student.refresh_from_db()
-        self.assertFalse(student.is_boarding)
+        self.assertEqual(student.boarding_school_name, "")
 
     def test_manual_entry_year_takes_priority_over_class_label(self):
         user = CustomUser.objects.create_user(

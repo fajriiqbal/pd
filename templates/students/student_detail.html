@@ -65,8 +65,8 @@
                     <p class="mt-2 font-semibold text-slate-900">{% if student.is_active %}Aktif{% else %}Nonaktif{% endif %}</p>
                 </div>
                 <div class="rounded-2xl bg-violet-50 px-4 py-4">
-                    <p class="text-xs uppercase tracking-[0.18em] text-violet-700">Status mondok</p>
-                    <p class="mt-2 font-semibold text-slate-900">{% if student.is_boarding %}Mondok{% else %}Tidak mondok{% endif %}</p>
+                    <p class="text-xs uppercase tracking-[0.18em] text-violet-700">Nama pondok pesantren</p>
+                    <p class="mt-2 font-semibold text-slate-900">{{ student.boarding_school_name|default:"Tidak mondok" }}</p>
                 </div>
                 <div class="rounded-2xl bg-slate-50 px-4 py-4">
                     <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Jenis kelamin</p>

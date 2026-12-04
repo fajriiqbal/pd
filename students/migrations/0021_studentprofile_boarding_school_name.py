@@ -12,7 +12,7 @@ class Migration(migrations.Migration):
     operations = [
         migrations.AddField(
             model_name='studentprofile',
-            name='is_boarding',
-            field=models.BooleanField(default=False, verbose_name='Siswa mondok'),
+            name='boarding_school_name',
+            field=models.CharField(blank=True, max_length=150, verbose_name='Nama pondok pesantren'),
         ),
     ]
