@@ -38,7 +38,7 @@ madrasah_management/
 ├── templates/
 └── static/
 ```
-
+ 
 ## Cara Menjalankan
 
 Pastikan Python 3.11+ sudah terpasang. Untuk Python 3.14, gunakan Django 5.2.x karena seri ini sudah mendukung Python 3.14.
