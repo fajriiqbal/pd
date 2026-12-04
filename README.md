@@ -110,6 +110,7 @@ Panduan paling mudah untuk produksi adalah memakai GitHub sebagai source code, l
    - `DEBUG=False`
    - `ALLOWED_HOSTS=domain-hosting-kamu`
    - `DATABASE_URL=...`
+   - `DATA_API_KEY` (buat token acak yang kuat; jangan commit nilainya)
 4. Jalankan perintah build/migration di hosting:
 
 ```powershell
