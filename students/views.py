@@ -561,9 +561,12 @@ def student_list(request):
     query = request.GET.get("q", "").strip()
     class_id = request.GET.get("class", "").strip()
     study_group_id = request.GET.get("study_group", "").strip()
-    status = request.GET.get("status", "").strip()
     nis_status = request.GET.get("nis_status", "").strip()
-    students = StudentProfile.objects.select_related("user", "study_group", "study_group__school_class").all()
+    students = StudentProfile.objects.select_related(
+        "user",
+        "study_group",
+        "study_group__school_class",
+    ).filter(is_active=True)
 
     if query:
         students = students.filter(
@@ -590,23 +593,18 @@ def student_list(request):
     if study_group_id:
         students = students.filter(study_group_id=study_group_id)
 
-    if status == "active":
-        students = students.filter(is_active=True)
-    elif status == "inactive":
-        students = students.filter(is_active=False)
-
     if nis_status == "filled":
         students = students.filter(nis__isnull=False).exclude(nis="")
     elif nis_status == "missing":
         students = students.filter(Q(nis__isnull=True) | Q(nis=""))
 
     class_options = SchoolClass.objects.filter(
-        study_groups__students__isnull=False,
+        study_groups__students__is_active=True,
     ).distinct().order_by("level_order", "name")
     study_group_options = StudyGroup.objects.filter(
-        students__isnull=False,
+        students__is_active=True,
     ).select_related("school_class").annotate(
-        total_students=Count("students", distinct=True),
+        total_students=Count("students", filter=Q(students__is_active=True), distinct=True),
     ).distinct().order_by(
         "-academic_year__start_date",
         "school_class__level_order",
@@ -618,7 +616,6 @@ def student_list(request):
         "query": query,
         "class_id": class_id,
         "study_group_id": study_group_id,
-        "status": status,
         "nis_status": nis_status,
         "class_options": class_options,
         "study_group_options": study_group_options,

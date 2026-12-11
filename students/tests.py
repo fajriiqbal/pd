@@ -300,19 +300,27 @@ class StudentListAndBulkDeleteTests(TestCase):
             is_active=is_active,
         )
 
-    def test_student_list_filters_by_class_status_and_filled_nis(self):
+    def test_student_list_shows_only_active_students_even_with_inactive_status_filter(self):
         response = self.client.get(
             reverse("students:list"),
             {
-                "class": str(self.school_class_8.id),
-                "status": "inactive",
+                "class": str(self.school_class_7.id),
                 "nis_status": "filled",
             },
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Siswa Tanpa NIS")
-        self.assertNotContains(response, "Siswa Kelas Tujuh")
+        self.assertContains(response, "Siswa Kelas Tujuh")
+        self.assertNotContains(response, "Siswa Tanpa NIS")
+
+        inactive_filter_response = self.client.get(
+            reverse("students:list"),
+            {"status": "inactive"},
+        )
+        self.assertEqual(inactive_filter_response.status_code, 200)
+        self.assertNotContains(inactive_filter_response, "Siswa Tanpa NIS")
+        self.assertContains(inactive_filter_response, "Siswa Kelas Tujuh")
+
         self.assertTrue(self.student_8a_without_nis.nis)
         self.assertTrue(self.student_8a_without_nis.nis.startswith("MTs12345624"))
         self.assertEqual(len(self.student_8a_without_nis.nis), len("MTs12345624") + 4)
@@ -475,13 +483,12 @@ class StudentListAndBulkDeleteTests(TestCase):
 
         group_7a_option = option_html(self.group_7a.id)
         group_7b_option = option_html(group_7b.id)
-        group_8a_option = option_html(self.group_8a.id)
 
         self.assertIn("7A - 1 siswa", " ".join(group_7a_option.split()))
         self.assertIn("7B - 1 siswa", " ".join(group_7b_option.split()))
         self.assertNotIn("hidden disabled", group_7a_option)
         self.assertNotIn("hidden disabled", group_7b_option)
-        self.assertIn("hidden disabled", group_8a_option)
+        self.assertNotIn(f'value="{self.group_8a.id}"', study_group_select_html)
 
     def test_student_list_ignores_study_group_that_does_not_match_selected_class(self):
         response = self.client.get(
