@@ -326,6 +326,40 @@ class StudentListAndBulkDeleteTests(TestCase):
         self.assertEqual(len(self.student_8a_without_nis.nis), len("MTs12345624") + 4)
         self.assertEqual(self.student_8a_without_nis.entry_year, 2024)
 
+    def test_student_list_paginates_and_preserves_filters(self):
+        for index in range(26):
+            self._create_student(
+                username=f"pagination-{index:02d}",
+                full_name=f"Pagination Siswa {index:02d}",
+                nis=f"pagination-nis-{index:02d}",
+                nisn=f"pagination-nisn-{index:02d}",
+                study_group=self.group_7a,
+                is_active=True,
+            )
+
+        list_url = reverse("students:list")
+        filters = {
+            "q": "Pagination",
+            "class": str(self.school_class_7.pk),
+        }
+        first_page = self.client.get(list_url, filters)
+
+        self.assertEqual(first_page.status_code, 200)
+        self.assertEqual(first_page.context["page_obj"].number, 1)
+        self.assertEqual(first_page.context["page_obj"].paginator.count, 26)
+        self.assertEqual(len(first_page.context["students"]), 25)
+        self.assertContains(first_page, "Menampilkan 1–25 dari 26 siswa aktif")
+
+        second_page = self.client.get(list_url, {**filters, "page": "2"})
+
+        self.assertEqual(second_page.status_code, 200)
+        self.assertEqual(second_page.context["page_obj"].number, 2)
+        self.assertEqual(len(second_page.context["students"]), 1)
+        self.assertContains(
+            second_page,
+            f"?q=Pagination&amp;class={self.school_class_7.pk}&amp;page=1",
+        )
+
     def test_manual_student_form_saves_and_displays_boarding_school_name(self):
         response = self.client.post(
             reverse("students:add"),

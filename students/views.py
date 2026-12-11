@@ -5,6 +5,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core import signing
 from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Count, Q
 from django.http import HttpResponse
@@ -566,7 +567,7 @@ def student_list(request):
         "user",
         "study_group",
         "study_group__school_class",
-    ).filter(is_active=True)
+    ).filter(is_active=True).order_by("user__full_name", "pk")
 
     if query:
         students = students.filter(
@@ -610,9 +611,14 @@ def student_list(request):
         "school_class__level_order",
         "name",
     )
+    pagination_query_params = request.GET.copy()
+    pagination_query_params.pop("page", None)
+    page_obj = Paginator(students, 25).get_page(request.GET.get("page"))
     import_result = request.session.pop("student_import_result", None)
     context = {
-        "students": students,
+        "students": page_obj.object_list,
+        "page_obj": page_obj,
+        "pagination_query": pagination_query_params.urlencode(),
         "query": query,
         "class_id": class_id,
         "study_group_id": study_group_id,
